@@ -9,13 +9,18 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     build: {
       outDir: streamlitBuild ? 'static' : 'dist',
+      cssCodeSplit: !streamlitBuild,
       rollupOptions: {
         output: {
-          manualChunks(id) {
-            if (id.includes('/node_modules/three/')) return 'three-vendor';
-            if (id.includes('/node_modules/@react-three/fiber/')) return 'fiber-vendor';
-            return undefined;
-          },
+          ...(streamlitBuild
+            ? { inlineDynamicImports: true }
+            : {
+              manualChunks(id) {
+                if (id.includes('/node_modules/three/')) return 'three-vendor';
+                if (id.includes('/node_modules/@react-three/fiber/')) return 'fiber-vendor';
+                return undefined;
+              },
+            }),
         },
       },
     },

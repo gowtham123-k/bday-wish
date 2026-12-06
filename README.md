@@ -13,9 +13,9 @@ Open the local URL printed by Vite. Create a production build with `npm run buil
 
 ## Run on Streamlit
 
-The original React birthday experience runs inside a Streamlit page. In Streamlit Community Cloud, select this repository and set **Main file path** to `streamlit_app.py`.
+The original React birthday experience runs inside a Streamlit page. In Streamlit Community Cloud, select this repository and set **Main file path** to `streamlit_app.py`. Its JavaScript, CSS, photos, and music are embedded into the Streamlit page.
 
-The generated `static/` folder is served by Streamlit, so keep it in the repository. Rebuild it after changing the React app or assets:
+The generated `static/` folder contains the frontend bundle used to build the embedded page, so keep it in the repository. Rebuild it after changing the React app or assets:
 
 ```bash
 npm install

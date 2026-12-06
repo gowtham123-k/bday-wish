@@ -20,6 +20,3 @@ borderColor = "#493452"
 codeTextColor = "#FFF3FA"
 codeBackgroundColor = "#211827"
 primaryColor = "#7E22CE"
-
-[server]
-enableStaticServing = true
